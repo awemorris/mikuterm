@@ -8,17 +8,17 @@ update-submodule:
 mikuterm-x64:
 	@echo "Building mikuterm for Windows 11 x64..."
 	rm -rf build/mikuterm-x64
-	cmake -S external/zedBSD/apps/terminal-win32 -B build/mikuterm-x64 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-x86_64.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
+	cmake -S external/zedBSD/apps/terminal/win32 -B build/mikuterm-x64 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-x86_64.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
 	cmake --build build/mikuterm-x64 --target zip
 
 mikuterm-x86:
 	@echo "Building mikuterm for Windows 11 x86..."
 	rm -rf build/mikuterm-x86
-	cmake -S external/zedBSD/apps/terminal-win32 -B build/mikuterm-x86 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-x86.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
+	cmake -S external/zedBSD/apps/terminal/win32 -B build/mikuterm-x86 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-x86.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
 	cmake --build build/mikuterm-x86 --target zip
 
 mikuterm-arm64:
 	@echo "Building mikuterm for Windows 11 arm64..."
 	rm -rf build/mikuterm-arm64
-	cmake -S external/zedBSD/apps/terminal-win32 -B build/mikuterm-arm64 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-aarch64.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
+	cmake -S external/zedBSD/apps/terminal/win32 -B build/mikuterm-arm64 -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_TOOLCHAIN_FILE=cmake/llvm-mingw-aarch64.cmake -DLLVM_MINGW=$(LLVM_MINGW_PATH)
 	cmake --build build/mikuterm-arm64 --target zip
